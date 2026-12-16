@@ -49,12 +49,12 @@ header h1 {
   letter-spacing:2px;
 }
 
-/* GRILLE 3 COLONNES (y'avait pas assez de cases) */
+/* GRILLE 4 COLONNES (y'avait pas assez de cases) */
 .container {
   display:grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 colonnes */
-  gap:30px;
-  max-width:1100px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 colonnes */
+  gap:25px;
+  max-width:1320px;
   margin:0 auto;
   padding:0 40px 60px;
 }
@@ -168,9 +168,9 @@ header h1 {
 }
 
 .card-craftmine-logo {
-  font-size:32px;
+  font-size:28px;
   font-weight:900;
-  letter-spacing:4px;
+  letter-spacing:2px;
   line-height:1;
   color:#eef0f6;
   text-shadow: 0 5px 0 #000, 0 0 30px rgba(255,180,60,0.25);
@@ -181,9 +181,9 @@ header h1 {
 
 .card-craftmine-subtitle {
   margin-top:14px;
-  font-size:13px;
+  font-size:12px;
   font-weight:700;
-  letter-spacing:6px;
+  letter-spacing:4px;
   text-transform:uppercase;
   color:#ffc85a;
 }
@@ -313,8 +313,11 @@ header h1 {
 }
 
 /* MEDIA QUERIES - RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+  .container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 1000px) {
-  .container { grid-template-columns: repeat(2, 1fr); }
+  .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
@@ -522,7 +525,7 @@ header h1 {
     </div></div>
   </a>
 
-  <!-- CASES 14 & 15 - BIENTÔT -->
+  <!-- CASES 14, 15 & 16 - BIENTÔT -->
   <div class="card empty" onclick="showComingSoon('Bientôt…')">
     <div class="plus">+</div>
     <p>bientôt un nouveau truc</p>
@@ -530,6 +533,10 @@ header h1 {
   <div class="card empty" onclick="showComingSoon('Bientôt…')">
     <div class="plus">+</div>
     <p>place libre (pour l'instant)</p>
+  </div>
+  <div class="card empty" onclick="showComingSoon('Bientôt…')">
+    <div class="plus">+</div>
+    <p>réservé au prochain chef-d'œuvre</p>
   </div>
 
 </div>
