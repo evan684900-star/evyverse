@@ -49,12 +49,12 @@ header h1 {
   letter-spacing:2px;
 }
 
-/* GRILLE 2x2 = 4 CASES */
+/* GRILLE 3 COLONNES (y'avait pas assez de cases) */
 .container {
   display:grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+  grid-template-columns: repeat(3, 1fr); /* 3 colonnes */
   gap:30px;
-  max-width:900px;
+  max-width:1100px;
   margin:0 auto;
   padding:0 40px 60px;
 }
@@ -168,7 +168,7 @@ header h1 {
 }
 
 .card-craftmine-logo {
-  font-size:38px;
+  font-size:32px;
   font-weight:900;
   letter-spacing:4px;
   line-height:1;
@@ -187,6 +187,100 @@ header h1 {
   text-transform:uppercase;
   color:#ffc85a;
 }
+
+
+/* ===== NOUVELLES CASES ===== */
+.tile {
+  width:100%; height:100%;
+  border-radius:12px;
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  text-align:center; padding:16px;
+  position:relative; overflow:hidden;
+}
+.tile-sub {
+  margin-top:10px; font-size:12px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase;
+}
+
+/* DUST IT ALONE */
+.t-dust {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.5) 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.4) 2px, transparent 3px),
+    radial-gradient(circle at 45% 80%, rgba(255,255,255,0.35) 1.5px, transparent 3px),
+    linear-gradient(180deg, #6b5a4a 0%, #a8916f 60%, #d9c7a0 100%);
+}
+.t-dust .big { font-size:34px; font-weight:900; color:#fff8e6; letter-spacing:2px; text-shadow:0 3px 0 #3b2f24; }
+.t-dust .tile-sub { color:#3b2f24; }
+.t-dust .emoji { font-size:34px; margin-bottom:6px; }
+
+/* FINDHEURE */
+.t-findheure { background:#111; }
+.t-findheure .clock { font-family:'Courier New', monospace; font-size:56px; font-weight:700; color:#7CFFB2; text-shadow:0 0 18px rgba(124,255,178,0.6); }
+.t-findheure .tile-sub { color:#ccc; letter-spacing:5px; }
+
+/* PSTPAROLES */
+.t-pst { background:linear-gradient(135deg, #ffe3ec, #ffd1f0); }
+.t-pst .big { font-size:36px; font-weight:900; color:#d6336c; }
+.t-pst .lines { margin-top:12px; display:flex; flex-direction:column; gap:6px; align-items:center; }
+.t-pst .lines span { display:block; height:6px; border-radius:3px; background:#d6336c55; }
+.t-pst .notes { position:absolute; top:12px; right:16px; font-size:24px; color:#d6336c; }
+
+/* ANIMOTION */
+.t-animotion { background:#05070a; }
+.t-animotion .big { font-size:32px; font-weight:900; line-height:1.15;
+  background:linear-gradient(90deg, #ff4dd8, #ffd84a, #4dffe1);
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+.t-animotion .tile-sub { color:#888; }
+
+/* GAMBLING GALAXY */
+.t-gambling {
+  background:
+    radial-gradient(circle at 15% 20%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 80% 30%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 60% 85%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 30% 70%, #4dffe1 1px, transparent 2px),
+    #0b0820;
+  border:3px solid #4a3fa8;
+}
+.t-gambling .big { font-family:'Courier New', monospace; font-size:28px; font-weight:900; color:#ffd84a; letter-spacing:3px; text-shadow:3px 3px 0 #ff4dd8; line-height:1.2; }
+.t-gambling .slots { margin-top:12px; font-size:28px; letter-spacing:6px; }
+
+/* MIDIFIEUR */
+.t-midi { background:#1e1e2e; }
+.t-midi .big { font-size:30px; font-weight:900; color:#fff; }
+.t-midi .big span { color:#8b7bff; }
+.t-midi .tile-sub { color:#8b7bff; }
+.t-midi .keys { display:flex; margin-top:14px; }
+.t-midi .keys i { width:16px; height:44px; background:#fff; border:1px solid #1e1e2e; border-radius:0 0 3px 3px; position:relative; }
+.t-midi .keys i.b::after { content:''; position:absolute; top:0; right:-6px; width:10px; height:26px; background:#000; z-index:1; border-radius:0 0 2px 2px; }
+
+/* JP AIRLINES */
+.t-jp { background:linear-gradient(180deg, #1d4f86 0%, #4f8fcf 55%, #9cc8ee 100%); }
+.t-jp .big { font-size:40px; font-weight:900; color:#fff; letter-spacing:4px; }
+.t-jp .big span { color:#f5b532; }
+.t-jp .tile-sub { color:#dbe9f6; }
+.t-jp .plane { position:absolute; font-size:30px; top:18px; left:-40px; animation:fly 6s linear infinite; }
+@keyframes fly { to { left:110%; } }
+
+/* A GAME ABOUT A DUNE */
+.t-dune { background:linear-gradient(180deg, #ffe7b3 0%, #ffd27a 45%, #2f8fbf 45.5%, #1a5f8a 100%); }
+.t-dune::before {
+  content:''; position:absolute; left:50%; top:30%; transform:translateX(-50%);
+  width:220px; height:110px; border-radius:110px 110px 0 0;
+  background:linear-gradient(180deg, #f0c27a, #d99a4e);
+}
+.t-dune .big { position:relative; font-size:19px; font-weight:900; color:#5a3a12; margin-top:30px; max-width:180px; line-height:1.15; }
+.t-dune .tile-sub { position:relative; color:#fff; }
+
+/* ASTRIEX */
+.t-astriex { background:#0a0a0a; }
+.t-astriex .big { font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:48px; color:#f5f5f0; }
+.t-astriex .tile-sub { font-family:'Courier New', monospace; color:#888; letter-spacing:4px; }
+
+/* CASES VIDES (bientôt...) */
+.card.empty p { margin-top:4px; }
 
 /* MODALE POUR OUVRIR LE SITE */
 #modal {
@@ -219,6 +313,10 @@ header h1 {
 }
 
 /* MEDIA QUERIES - RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+  .container { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 768px) {
   /* En-tête mobile */
   header {
@@ -346,6 +444,93 @@ header h1 {
       </div>
     </div>
   </a>
+
+
+  <!-- CASE 5 - DUST IT ALONE -->
+  <a class="card" href="https://dustitalone.vercel.app" target="_blank" rel="noopener noreferrer">
+    <div class="card-case2"><div class="tile t-dust">
+      <div class="emoji">🧹</div>
+      <div class="big">DUST IT ALONE</div>
+      <div class="tile-sub">Le château ne va pas se balayer tout seul</div>
+    </div></div>
+  </a>
+
+  <!-- CASE 6 - FINDHEURE -->
+  <a class="card" href="https://findheure.vercel.app" target="_blank" rel="noopener noreferrer">
+    <div class="card-case2"><div class="tile t-findheure">
+      <div class="clock" id="findheure-clock">00:00</div>
+      <div class="tile-sub">findheure</div>
+    </div></div>
+  </a>
+
+  <!-- CASE 7 - PSTPAROLES -->
+  <a class="card" href="https://pstparoles.vercel.app" target="_blank" rel="noopener noreferrer">
+    <div class="card-case2"><div class="tile t-pst">
+      <div class="notes">♪ ♫</div>
+      <div class="big">pstparoles</div>
+      <div class="lines"><span style="width:140px"></span><span style="width:100px"></span><span style="width:120px"></span></div>
+    </div></div>
+  </a>
+
+  <!-- CASE 8 - ANIMOTION -->
+  <a class="card" href="https://animotion-lake.vercel.app" target="_blank" rel="noopener noreferrer">
+    <div class="card-case2"><div class="tile t-animotion">
+      <div class="big">Dessine.<br>Anime.<br>Monte.</div>
+      <div class="tile-sub">Animotion</div>
+    </div></div>
+  </a>
+
+  <!-- CASE 9 - GAMBLING GALAXY -->
+  <a class="card" href="https://gambling-galaxy.vercel.app" target="_blank" rel="noopener noreferrer">
+    <div class="card-case2"><div class="tile t-gambling">
+      <div class="big">GAMBLING<br>GALAXY</div>
+      <div class="slots">🍒⭐🪐</div>
+    </div></div>
+  </a>
+
+  <!-- CASE 10 - MIDIFIEUR -->
+  <a class="card" href="https://midifieur.vercel.app" target="_blank" rel="noopener noreferrer">
+    <div class="card-case2"><div class="tile t-midi">
+      <div class="big">MIDI<span>fieur</span></div>
+      <div class="tile-sub">MP3 → MIDI</div>
+      <div class="keys"><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i></div>
+    </div></div>
+  </a>
+
+  <!-- CASE 11 - JP AIRLINES -->
+  <a class="card" href="https://jpairlines.vercel.app" target="_blank" rel="noopener noreferrer">
+    <div class="card-case2"><div class="tile t-jp">
+      <div class="plane">✈️</div>
+      <div class="big">JP <span>AIRLINES</span></div>
+      <div class="tile-sub">Tous les pilotes dans le même ciel</div>
+    </div></div>
+  </a>
+
+  <!-- CASE 12 - A GAME ABOUT A DUNE -->
+  <a class="card" href="https://agameaboutadune.vercel.app" target="_blank" rel="noopener noreferrer">
+    <div class="card-case2"><div class="tile t-dune">
+      <div class="big">A Game About a Dune</div>
+      <div class="tile-sub">creuse · mouille · construis</div>
+    </div></div>
+  </a>
+
+  <!-- CASE 13 - ASTRIEX -->
+  <a class="card" href="https://pasunsiteillegalcaca.vercel.app" target="_blank" rel="noopener noreferrer">
+    <div class="card-case2"><div class="tile t-astriex">
+      <div class="big">Astriex</div>
+      <div class="tile-sub">(pas un site illégal)</div>
+    </div></div>
+  </a>
+
+  <!-- CASES 14 & 15 - BIENTÔT -->
+  <div class="card empty" onclick="showComingSoon('Bientôt…')">
+    <div class="plus">+</div>
+    <p>bientôt un nouveau truc</p>
+  </div>
+  <div class="card empty" onclick="showComingSoon('Bientôt…')">
+    <div class="plus">+</div>
+    <p>place libre (pour l'instant)</p>
+  </div>
 
 </div>
 
@@ -477,6 +662,16 @@ const observer = new IntersectionObserver((entries) => {
 });
 document.querySelectorAll('.cache').forEach(el => observer.observe(el));
 
+
+// Horloge en direct dans la case findheure
+function updateFindheureClock() {
+  const el = document.getElementById('findheure-clock');
+  if (!el) return;
+  const d = new Date();
+  el.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+updateFindheureClock();
+setInterval(updateFindheureClock, 1000);
 
 </script>
 
